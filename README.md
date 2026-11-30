@@ -1,0 +1,58 @@
+# dsh-pocket-relay
+
+> dsh-pocket 的自建中转服务端。部署在你自己的服务器上，把公网 HTTPS/WSS 流量搬到用户电脑上的插件。
+
+中继只搬字节，不参与用户认证。密码、cookie、请求鉴权都在用户电脑的本机代理完成。
+
+## 它做什么
+
+- 公网入口走 nginx，TLS 在 nginx 终止；relay 的两个端口只绑 localhost。
+- 用户电脑主动出站连 relay，不需要公网 IP，也不需要端口映射。
+- 一台服务器可挂多台设备，每台设备有自己的子域与地址。
+- 健康端点只回非标识字段；诊断接口需要密钥，匿名访问拿不到设备清单。
+- 注册密钥 32 字符以上，用 `timingSafeEqual` 比较；失败只记 IP，不记密钥。
+
+## 快速部署
+
+在服务器上：
+
+```sh
+DOMAIN=<你的域名> bash server/setup.sh
+```
+
+或从本机一键上传并部署：
+
+```sh
+./tools/deploy-relay.sh --host user@your-server.example.com --key ~/.ssh/relay.pem --run
+```
+
+需要 Node 22 以上。部署细节、环境变量与 nginx/systemd 配置见 [server/README.md](server/README.md)。
+
+## 安全边界
+
+- 中继运营者能看到请求行、请求头与正文。请把中继当完全可信第三方，不要放在不可信服务器上。
+- 公开模板不含真实 IP、域名、邮箱或证书路径，示例统一 `example.com`。
+- 不要关闭 TLS。控制口注册密钥在首帧发送，公网链路必须 WSS。
+- `RELAY_FORCE_UPGRADE=1` 才拒绝过旧的插件客户端，默认只给升级提示。
+
+## 目录
+
+| 路径 | 作用 |
+| --- | --- |
+| `server/relay.mjs` | relay 进程 |
+| `server/nginx-pocket.conf` | 公网入口与 TLS |
+| `server/setup.sh` | 服务器安装脚本 |
+| `server/dsh-pocket-relay.service` | systemd 单元 |
+| `lib/relay-protocol.mjs` | 线协议 |
+| `tools/deploy-relay.sh` | 从本机部署 |
+| `test/` | 服务端与协议测试 |
+
+## 版本
+
+本仓自己管版本，写在 `server/package.json`。它声明 `dshPocket.minPlugin`，即能接受的插件最低版本。
+
+发布顺序：先发插件，等旧客户端比例降下来，再升级 relay。
+
+## License
+
+GPL-2.0。
