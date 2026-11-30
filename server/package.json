@@ -1,0 +1,17 @@
+{
+  "name": "dsh-pocket-relay",
+  "version": "0.1.0",
+  "dshPocket": { "minPlugin": "2.12.11" },
+  "private": true,
+  "description": "dsh-pocket 自建中转服务端：把公网 HTTPS/WSS 流量经一条出站隧道搬到家里的 Mac",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node relay.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

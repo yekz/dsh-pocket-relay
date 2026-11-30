@@ -1,0 +1,13 @@
+{
+  "name": "dsh-pocket-relay-repo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh-pocket 自建中转服务端独立仓",
+  "scripts": {
+    "test": "node --test test/*.test.js test/guards/*.test.js",
+    "start": "node server/relay.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "ws": "^8.18.0" }
+}

@@ -1,0 +1,61 @@
+# dsh-pocket 自建中转服务端
+#
+# 安装：
+#   sudo cp dsh-pocket-relay.service /etc/systemd/system/
+#   # 用专用账号运行，不用共享的 www（审计 F12）。系统无 relay 用户时先建：
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin relay
+#   sudo cp dsh-pocket-relay.env.example /etc/dsh-pocket-relay.env   # 填密钥
+#   sudo chmod 600 /etc/dsh-pocket-relay.env
+#   sudo systemctl daemon-reload && sudo systemctl enable --now dsh-pocket-relay
+#   systemctl status dsh-pocket-relay --no-pager
+#   curl -s http://127.0.0.1:8790/_relay/health
+#
+# 内存：实测 Node + ws 常驻约 57MB RSS，协议缓冲上限 16MB/流组，
+#       256MB 上限对单机（甚至 3–5 个实例）足够，超了就是内存泄漏，
+#       让它被 OOM killer 收掉再由 systemd 拉起比拖死 ECS 更好。
+
+[Unit]
+Description=dsh-pocket self-hosted relay (HTTPS/WSS -> outbound tunnel to your Mac)
+Documentation=https://github.com/yekz/dsh-pocket-relay
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=relay
+Group=relay
+WorkingDirectory=/www/wwwroot/dsh-pocket-relay/server
+EnvironmentFile=/etc/dsh-pocket-relay.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node relay.mjs
+Restart=always
+RestartSec=2
+# 重启风暴保护：60 秒内起 5 次就停手，避免反复断线轰炸手机端
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# ---- 资源与安全加固 ----
+MemoryMax=256M
+MemoryHigh=192M
+TasksMax=512
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+# 只需要监听 127.0.0.1 的两个端口，不需要任何写权限
+ReadWritePaths=/dev/null
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dsh-pocket-relay
+
+[Install]
+WantedBy=multi-user.target
