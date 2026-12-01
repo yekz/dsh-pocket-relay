@@ -14,6 +14,39 @@
 | dsh-pocket-plugin | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
 | dsh-pocket-relay（本仓） | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
 | dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
+## 截图一览
+
+下面 11 张是同一套源码截图，四个仓的 README 共用。手机 8 张，桌面 3 张。图片已压成 WebP，长边不超过 1600 px。
+
+### 手机端
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="240">
+  <img src="docs/assets/screenshots/mobile-diff.webp" alt="手机端差异统计" width="240">
+  <img src="docs/assets/screenshots/mobile-unread.webp" alt="手机端会话未读状态" width="240">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-theme-colors.webp" alt="手机端主题色" width="240">
+  <img src="docs/assets/screenshots/mobile-repo-audit.webp" alt="手机端四仓文档核查" width="240">
+  <img src="docs/assets/screenshots/mobile-context-stats.webp" alt="手机端上下文与会话统计" width="240">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/mobile-model-picker.webp" alt="手机端模型选择" width="240">
+  <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="240">
+</p>
+
+### 桌面端
+
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="桌面端多机分屏" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/desktop-dashboard.webp" alt="桌面端会话全览" width="100%">
+  <img src="docs/assets/screenshots/desktop-session.webp" alt="桌面端会话页" width="100%">
+</p>
 ## 它做什么
 
 - 公网入口走 nginx，TLS 在 nginx 终止；relay 的两个端口只绑 localhost。
