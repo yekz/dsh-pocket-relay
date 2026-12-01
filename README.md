@@ -4,6 +4,15 @@
 
 中继只搬字节，不参与用户认证。密码、cookie、请求鉴权都在用户电脑的本机代理完成。
 
+## 相关仓库
+
+本仓是四个独立仓之一，各自有 GitHub 页面：
+
+- [dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) — 桌面 Tauri 壳 / Android 原生壳
+- [dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) — DSH 宿主插件、设置页、代理
+- **dsh-pocket-relay（本仓）** — 自建中转服务端
+- [dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) — 积分与界面样式插件
+
 ## 它做什么
 
 - 公网入口走 nginx，TLS 在 nginx 终止；relay 的两个端口只绑 localhost。
