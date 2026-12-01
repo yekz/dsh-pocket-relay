@@ -1,4 +1,4 @@
-# dsh-pocket-relay
+<h1 align="center"><img src="https://raw.githubusercontent.com/yekz/dsh-pocket-app/main/app/app-icon.svg" alt="DSH Pocket 图标" width="48" height="48" align="absmiddle"> dsh-pocket-relay</h1>
 
 > dsh-pocket 的自建中转服务端。部署在你自己的服务器上，把公网 HTTPS/WSS 流量搬到用户电脑上的插件。
 
