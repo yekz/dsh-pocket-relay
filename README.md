@@ -2,23 +2,7 @@
 
 > dsh-pocket 的自建中转服务端。部署在你自己的服务器上，把公网 HTTPS/WSS 流量搬到用户电脑上的插件。
 
-中继只搬字节，不参与用户认证。密码、cookie、请求鉴权都在用户电脑的本机代理完成。
-
-## 相关仓库
-
-本项目拆成四个独立仓，各自负责一块。点仓库名打开 GitHub 页面。
-
-| 仓库 | 负责什么 | GitHub 页面 |
-| --- | --- | --- |
-| dsh-pocket-app | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、内网优先与自动回切、工作区抽屉、通知 | [github.com/yekz/dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) |
-| dsh-pocket-plugin | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
-| dsh-pocket-relay（本仓） | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
-| dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
-## 截图一览
-
-下面 11 张是同一套源码截图，四个仓的 README 共用。手机 8 张，桌面 3 张。图片已压成 WebP，长边不超过 1600 px。
-
-### 手机端
+**手机端**
 
 <p align="center">
   <img src="docs/assets/screenshots/mobile-task-tree.webp" alt="手机端任务树" width="240">
@@ -37,7 +21,7 @@
   <img src="docs/assets/screenshots/mobile-workspaces.webp" alt="手机端工作区抽屉" width="240">
 </p>
 
-### 桌面端
+**桌面端**
 
 <p align="center">
   <img src="docs/assets/screenshots/desktop-split-screen.webp" alt="桌面端多机分屏" width="100%">
@@ -47,6 +31,17 @@
   <img src="docs/assets/screenshots/desktop-dashboard.webp" alt="桌面端会话全览" width="100%">
   <img src="docs/assets/screenshots/desktop-session.webp" alt="桌面端会话页" width="100%">
 </p>
+
+中继只搬字节，不参与用户认证。密码、cookie、请求鉴权都在用户电脑的本机代理完成。
+
+## 相关仓库
+
+| 仓库 | 负责什么 | GitHub 页面 |
+| --- | --- | --- |
+| dsh-pocket-app | 桌面 Tauri 壳与 Android 原生壳：会话页、多电脑地址簿、内网优先与自动回切、工作区抽屉、通知 | [github.com/yekz/dsh-pocket-app](https://github.com/yekz/dsh-pocket-app) |
+| dsh-pocket-plugin | DSH 宿主插件：设置页「手机访问」、本机代理、密码与限速、局域网与公网入口、移动端样式适配 | [github.com/yekz/dsh-pocket-plugin](https://github.com/yekz/dsh-pocket-plugin) |
+| dsh-pocket-relay（本仓） | 自建中转服务端：公网 HTTPS/WSS 转发、注册鉴权、nginx 与 systemd 部署脚本 | [github.com/yekz/dsh-pocket-relay](https://github.com/yekz/dsh-pocket-relay) |
+| dsh-connect-credits | 积分与界面插件：汇总各连接器余额与积分、侧栏胶囊、输入框与会话页的样式收口 | [github.com/yekz/dsh-connect-credits](https://github.com/yekz/dsh-connect-credits) |
 ## 它做什么
 
 - 公网入口走 nginx，TLS 在 nginx 终止；relay 的两个端口只绑 localhost。
