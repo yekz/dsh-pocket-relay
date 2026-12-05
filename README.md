@@ -1,5 +1,9 @@
 <h1 align="center"><img src="https://raw.githubusercontent.com/yekz/dsh-pocket-app/main/app/app-icon.svg" alt="DSH Pocket 图标" width="48" height="48" align="absmiddle"> dsh-pocket-relay</h1>
 
+<p align="center">
+  <a href="https://github.com/yekz/dsh-pocket-relay/actions/workflows/ci.yml"><img src="https://github.com/yekz/dsh-pocket-relay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
+
 > dsh-pocket 的自建中转服务端。部署在你自己的服务器上，把公网入口的流量经一条 WSS 隧道搬到用户电脑上的本机代理。
 
 ## 它做什么
